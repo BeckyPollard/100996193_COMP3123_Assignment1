@@ -1,6 +1,7 @@
 require('dotenv').config();
 const express = require('express');
 const helmet = require('helmet');
+const limiter = require('./middleware/limiter');
 const logger = require('./config/logger');
 const connectDB = require('./config/db');
 
