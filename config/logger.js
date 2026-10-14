@@ -6,8 +6,6 @@ if(!fs.existsSync(logDirectory)) {
   fs.mkdirSync(logDirectory, {recursive: true});
 }
 
-console.log(logDirectory);
-
 const logFilePath = path.join(logDirectory, 'logging.log');
 // i want to make a lumberjack joke here so bad but i need to keep this professional
 // be proud i didn't name the log file lumberjack.log because i did think of it
