@@ -1,0 +1,22 @@
+{
+  "name": "100996193_comp3123_assignment1",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BeckyPollard/100996193_COMP3123_Assignment1.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/BeckyPollard/100996193_COMP3123_Assignment1/issues"
+  },
+  "homepage": "https://github.com/BeckyPollard/100996193_COMP3123_Assignment1#readme"
+}
