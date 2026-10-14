@@ -4,6 +4,7 @@ const helmet = require('helmet');
 const limiter = require('./middleware/limiter');
 const logger = require('./config/logger');
 const connectDB = require('./config/db');
+const errorHandler = require('./middleware/errorHandler');
 
 const healthRoutes = require('./routes/healthRoutes');
 const userRoutes = require('./routes/userRoutes');
@@ -33,8 +34,10 @@ app.use((req, res, next) => {
   });
 });
 
+// TODO: better formatted messages, decide at the end
+app.use(errorHandler);
+
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
-  console.log(`HELL YEAH! Application running on port ${PORT}`);
   logger.info(`HELL YEAH! Application running on port ${PORT}`);
 });
