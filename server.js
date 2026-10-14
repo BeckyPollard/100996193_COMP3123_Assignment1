@@ -3,6 +3,7 @@ const express = require('express');
 const helmet = require('helmet');
 const logger = require('./config/logger');
 const mongoose = require("mongoose");
+const connectDB = require('./config/db');
 
 const healthRoutes = require('./routes/healthRoutes');
 const userRoutes = require('./routes/userRoutes');
@@ -13,17 +14,7 @@ const app = express();
 app.use(helmet());
 app.use(express.json());
 
-mongoose.connect(process.env.DB_URL)
-  .then(() => {
-    console.log("Success connect to mongoDB atlas server yahoo");
-    app.listen(PORT, () => {
-      console.log(`Server listening at port: ${PORT}!`);
-    });
-  })
-  .catch((error) => {
-    console.log(`ERROR: ${error}`);
-    console.log("Could not connect to MongoDB server!");
-  });
+connectDB();
 
 app.use('/api', healthRoutes);
 app.use('/api/v1/user', userRoutes);
@@ -35,7 +26,10 @@ app.use((req, res) => {
   });
 });
 
+console.log("Test test");
+
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
+  console.log(`HELL YEAH! Application running on port ${PORT}`);
   logger.info(`HELL YEAH! Application running on port ${PORT}`);
 });
