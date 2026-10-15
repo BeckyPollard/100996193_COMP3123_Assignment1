@@ -22,7 +22,7 @@ app.use((req, res, next) => {
 
 connectDB();
 
-app.use('/api', healthRoutes);
+app.use('/api/v1/health', healthRoutes);
 app.use('/api/v1/user', userRoutes);
 app.use('/api/v1/emp', employeeRoutes);
 
