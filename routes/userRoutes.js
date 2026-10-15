@@ -1,7 +1,7 @@
 const express = require('express');
 const {check, validationResult} = require('express-validator'); // https://express-validator.github.io/docs/
 const jwt = require('jsonwebtoken');
-const User = require('../models/User');
+const User = require('../models/UserModel');
 const {limiter} = require('../middleware/limiter');
 const logger = require('../config/logger');
 

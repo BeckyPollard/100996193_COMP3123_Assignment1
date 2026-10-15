@@ -43,14 +43,18 @@ const EmployeeSchema = new mongoose.Schema({
     ref: 'User',
     required: [true, 'Employee must have owner ref']
   },
-  createdAt: {
+  created_at: {
     type: Date,
     default: Date.now
   },
-  updatedAt: {
+  updated_at: {
     type: Date,
     default: Date.now
   }
+});
+
+EmployeeSchema.pre('save', async function(next) {
+  this.updated_at = Date.now();
 });
 
 module.exports = mongoose.model('Employee', EmployeeSchema);

@@ -4,7 +4,7 @@
 
 const express = require('express');
 const {check, validationResult} = require('express-validator'); // https://express-validator.github.io/docs/
-const Employee = require('../models/Employee');
+const Employee = require('../models/EmployeeModel');
 const {authenticate} = require('../middleware/authenticate');
 const logger = require('../config/logger');
 
