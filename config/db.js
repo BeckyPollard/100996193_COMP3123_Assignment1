@@ -1,14 +1,14 @@
 const mongoose = require('mongoose');
+const logger = require('./logger');
 
 const connectDB = async () => {
   try {
-    await mongoose.connect(process.env.DB_URL);
-    console.log("Success connect to mongoDB atlas server yahoo");
+    await mongoose.connect(process.env.MONGODB_URI);
+    logger.info("Success connect to mongoDB atlas server yahoo");
   } catch(error) {
-    console.log("Could not connect to MongoDB server!");
+    logger.error(`Could not connect to MongoDB server! ${error}`);
     process.exit(1);
   }
 };
 
 module.exports = connectDB;
-
