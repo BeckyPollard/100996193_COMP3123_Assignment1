@@ -38,5 +38,5 @@ app.use(errorHandler);
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
-  logger.info(`HELL YEAH! Application running on port ${PORT}`);
+  console.log(`[SERVER] HELL YEAH! Application running on port ${PORT}`);
 });
