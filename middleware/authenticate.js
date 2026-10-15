@@ -25,7 +25,7 @@ const authenticate = (req, res, next) => {
     }
 
     if (error.name === 'JsonWebTokenError') {
-      logger.warn(`Invlid token given by IP ${req.ip}`);
+      logger.warn(`Invalid token given by IP ${req.ip}`);
       return res.status(401).json({ error: 'Authentication failed because token is bad.' });
     }
 

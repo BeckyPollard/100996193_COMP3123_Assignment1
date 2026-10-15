@@ -8,7 +8,7 @@ if(!fs.existsSync(logDirectory)) {
 
 const logFilePath = path.join(logDirectory, 'logging.log');
 // i want to make a lumberjack joke here so bad but i need to keep this professional
-// be proud i didn't name the log file lumberjack.log because i did think of it
+// be proud i didn't name the log file lumberjack.log because i did consider it
 
 const logger = {
   writeLog: (level, message) => {

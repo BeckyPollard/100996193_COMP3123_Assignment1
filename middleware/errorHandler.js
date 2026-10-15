@@ -1,17 +1,4 @@
-// TODO: https://priteshs-organization.gitbook.io/assignment-1#id-11.-error-handling
-// TODO: i need to make errors handled for all of these cases in this application:
-//    User already exists
-//    Invalid login credentials
-//    Missing JWT
-//    Invalid JWT
-//    Expired JWT
-//    Invalid employee ID
-//    Employee does not exist
-//    Employee belongs to another user
-//    Invalid request body
-//    Database errors
-//    Unsupported routes
-//    Unexpected server errors
+// https://priteshs-organization.gitbook.io/assignment-1#id-11.-error-handling
 
 const logger = require('../config/logger');
 

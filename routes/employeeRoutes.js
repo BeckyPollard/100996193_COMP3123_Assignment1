@@ -31,7 +31,7 @@ router.get('/employees', authenticate, async (req, res, next) => {
   }
 });
 
-// POST /api/v1/emp/employes
+// POST /api/v1/emp/employees
 router.post('/employees', authenticate, validateEmployee, async (req, res, next) => {
   const errors = validationResult(req);
   if(!errors.isEmpty()) {
@@ -43,7 +43,7 @@ router.post('/employees', authenticate, validateEmployee, async (req, res, next)
     const employee = new Employee({...req.body, user: req.user.id});
     await employee.save();
 
-    logger.info(`Employee ${employee._id} creted by user ${req.user.id}`);
+    logger.info(`Employee ${employee._id} created by user ${req.user.id}`);
     res.status(201).json({message: 'Employee created.', employee_id: employee._id});
   } catch(error) {
     next(error);
