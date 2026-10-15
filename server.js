@@ -1,7 +1,7 @@
 require('dotenv').config();
 const express = require('express');
 const helmet = require('helmet');
-const limiter = require('./middleware/limiter');
+const {limiter} = require('./middleware/limiter');
 const logger = require('./config/logger');
 const connectDB = require('./config/db');
 const errorHandler = require('./middleware/errorHandler');
@@ -34,7 +34,6 @@ app.use((req, res, next) => {
   });
 });
 
-// TODO: better formatted messages, decide at the end
 app.use(errorHandler);
 
 const PORT = process.env.PORT || 3000;
