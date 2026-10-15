@@ -39,7 +39,19 @@ router.post('/employees', authenticate, validateEmployee, async (req, res, next)
     return res.status(400).json({errors: errors.array()});
   }
 
+  const {email} = req.body;
+
   try {
+    const employeeExists = await Employee.findOne({email: email.toLowerCase().trim(), user: req.user.id});
+
+    if(employeeExists) {
+      logger.warn(`Creation failed because employee already exists for ${email}`);
+      return res.status(409).json({
+        status: false,
+        message: 'User already exists with that email or username'
+      });
+    }
+
     const employee = new Employee({...req.body, user: req.user.id});
     await employee.save();
 

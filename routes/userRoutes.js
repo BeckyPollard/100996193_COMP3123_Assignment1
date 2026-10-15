@@ -32,7 +32,7 @@ router.post('/signup', limiter, validateUserInput, async (req, res, next) => {
     });
 
     if(userExists) {
-      logger.warn(`Auth failed because user already exists for ${email} or username ${username}`);
+      logger.warn(`Creation failed because user already exists for ${email} or username ${username}`);
       return res.status(409).json({
         status: false,
         message: 'User already exists with that email or username'
