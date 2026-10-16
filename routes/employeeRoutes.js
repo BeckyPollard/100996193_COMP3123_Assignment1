@@ -48,7 +48,7 @@ router.post('/employees', authenticate, validateEmployee, async (req, res, next)
       logger.warn(`Creation failed because employee already exists for ${email}`);
       return res.status(409).json({
         status: false,
-        message: 'User already exists with that email or username'
+        message: 'User already exists with that email'
       });
     }
 
