@@ -104,10 +104,10 @@ It's called JWT and it's fun. A token string is cryptographically concealed with
 We're using **helmet** at the very top of our server.js. Helmet injects HTTP response headers that hide system metadata. Helmet helps protect against a wide range of security threats by setting secure HTTP headers.
 
 ### Rate Limiting
-This project has a little rate limiting middleware that prevents brute-force API endpoint abuses. It uses Express' **express-rate-limit** package and applies a limit to authentication routes. It limits clients to a maximum of 50 auth requests per 5-minute window. If the limiter is triggered the router rejects the caller with a **429 Too Many Requests** status code.
+This project has a little rate limiting middleware that prevents brute-force API endpoint abuses. It uses Express' **express-rate-limit** package and applies a limit to authentication routes. It limits clients to a maximum of 50 auth requests per 5-minute window. If the limiter is triggered the router rejects the caller with a 429 status code.
 
 ### Input Validation
-This project uses **express-validator** before any database logic executes, so every input is checked. Strings are stripped of accidental leading/trailing spaces  and emails are forced to lowercase. If any check fails the API halts execution, logs a warning, and returns a 400 Bad Request.
+This project uses **express-validator** before any database logic executes, so every input is checked. Strings are stripped of accidental leading/trailing spaces  and emails are forced to lowercase. If any check fails the API halts execution, logs a warning, and returns a 400 error.
 
 ## Logging
 The project features a simple logger built with native Node.js core modules (fs and path). Errors, warnings, and info logs are printed to a local file with information about the triggering request.
