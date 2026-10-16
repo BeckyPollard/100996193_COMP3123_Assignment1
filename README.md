@@ -122,3 +122,6 @@ The project has a health check endpoint that can be reached at `/api/v1/health` 
     "timestamp": "2026-10-16T02:37:37.560Z"
 }
 ```
+
+## Vercel
+I tried deploying to Vercel but I got frustrated, gave up, and rolled back my GitHub repo to the state before I started troubleshooting Vercel 500 problems.
