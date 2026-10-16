@@ -78,7 +78,7 @@ This API enforces strict, stateless security to protect resources and manage use
 Creating user accounts is accomplished sending a POST request to `/api/v1/user/signup` with a unique username, unique email, and a password which will be transformed with a cryptographic salt using **bcrypt** and written to the database property with a secure hash string. Passowrd hashes are never returned in API responses.
 
 ### Log-in
-Users log-in with a POST request to /api/v1/user/login. The endpoint supports logging-in using either a username + password OR an email + password.
+Users log-in with a POST request to `/api/v1/user/login`. The endpoint supports logging-in using either a username and password OR an email and password.
 
 Upon successful login verification, the server issues a JWT to the session.
 
@@ -104,10 +104,10 @@ It's called JWT and it's fun. A token string is cryptographically concealed with
 We're using **helmet** at the very top of our server.js. Helmet injects HTTP response headers that hide system metadata. Helmet helps protect against a wide range of security threats by setting secure HTTP headers.
 
 ### Rate Limiting
-This project has a little rate limiting middleware that prevents brute-force API endpoint abuses. It uses Express' `express-rate-limit` package and applies a limit to authentication routes. It limits clients to a maximum of 50 auth requests per 5-minute window. If the limiter is triggered the router rejects the caller with a **429 Too Many Requests** status code.
+This project has a little rate limiting middleware that prevents brute-force API endpoint abuses. It uses Express' **express-rate-limit** package and applies a limit to authentication routes. It limits clients to a maximum of 50 auth requests per 5-minute window. If the limiter is triggered the router rejects the caller with a **429 Too Many Requests** status code.
 
 ### Input Validation
-This project uses `express-validator` before any database logic executes, so every input is checked. Strings are stripped of accidental leading/trailing spaces  and emails are forced to lowercase. If any check fails the API halts execution, logs a warning, and returns a 400 Bad Request.
+This project uses **express-validator** before any database logic executes, so every input is checked. Strings are stripped of accidental leading/trailing spaces  and emails are forced to lowercase. If any check fails the API halts execution, logs a warning, and returns a 400 Bad Request.
 
 ## Logging
 The project features a simple logger built with native Node.js core modules (fs and path). Errors, warnings, and info logs are printed to a local file with information about the triggering request.
