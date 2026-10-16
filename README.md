@@ -19,6 +19,8 @@ Other technologies used in this project include:
 
 <img width="788" height="412" alt="File tree of project" src="https://github.com/user-attachments/assets/219ece98-1319-41c1-b789-3f3c43568b91" />
 
+(shout out to this [ASCII folder structure diagrams](https://tree.nathanfriend.com/) builder!)
+
 ## Installation
 ### 1. Clone the Repository
 ```
@@ -52,17 +54,71 @@ Verify:
 ...and you're ready to go!
 
 ## Configuration
+This project needs a file for environment variables `.env`
+
+```
+MONGODB_URI=___________________________________
+JWT_SECRET=____________________________________
+PORT=3000
+ENV=development
+```
+
+You can create a strong JWT_SECRET key by running `node -e "console.log(require('crypto').randomBytes(32).toString('hex'));"` in your terminal and copying the result into the `JWT_SECRET` variable.
 
 ## API
+API requests must use the following base URL paths:
+* User Accounts: http://localhost:3000/api/v1/user
+* Employee Management: http://localhost:3000/api/v1/emp
+* System Health: http://localhost:3000/api/v1
 
 ## Authentication
+This API enforces strict, stateless security to protect resources and manage user access control.
+
+### Sign-up
+Creating user accounts is accomplished sending a POST request to `/api/v1/user/signup` with a unique username, unique email, and a password which will be transformed with a cryptographic salt using **bcrypt** and written to the database property with a secure hash string. Passowrd hashes are never returned in API responses.
+
+### Log-in
+Users log-in with a POST request to /api/v1/user/login. The endpoint supports logging-in using either a username + password OR an email + password.
+
+Upon successful login verification, the server issues a JWT to the session.
 
 ## Authorization
+To hit protected routes clients need to send their issued JWT back to the server inside a request header in bearer scheme format. Every route under the `/api/v1/emp/employees` path is protected by the **authenticate.js** middleware.
 
 ## Security
+Some key security features have been programmed into this project:
+* Password hashing with **bcrypt**
+* JSON Web Tokens
+* Security Headers with **helmet**
+* Rate limiting
+* Input validation and sanitation with **express-validate**
+* A local-only environment variable file to store our secret sauces.
+
+### Password Hashing
+The backend never stores or receives plain-text passwords. We use a 10-round cryptographic salt with `bcrypt.hash()` within the Mongoose pre-save middleware. This transforms the string into secure hash strings before (pre) it is sent to MongoDB.
+
+### JSON Web Tokens
+It's called JWT and it's fun. A token string is cryptographically concealed with the secret key from our environment file (JWT_SECRET). The server verifies every resource request using `jwt.verify()`, eliminating session storage tables. Our tokens enjoy a short 1-hour lifespan.
+
+### Security Headers
+We're using **helmet** at the very top of our server.js. Helmet injects HTTP response headers that hide system metadata. Helmet helps protect against a wide range of security threats by setting secure HTTP headers.
+
+### Rate Limiting
+This project has a little rate limiting middleware that prevents brute-force API endpoint abuses. It uses Express' `express-rate-limit` package and applies a limit to authentication routes. It limits clients to a maximum of 50 auth requests per 5-minute window. If the limiter is triggered the router rejects the caller with a **429 Too Many Requests** status code.
+
+### Input Validation
+This project uses `express-validator` before any database logic executes, so every input is checked. Strings are stripped of accidental leading/trailing spaces  and emails are forced to lowercase. If any check fails the API halts execution, logs a warning, and returns a 400 Bad Request.
 
 ## Logging
+The project features a simple logger built with native Node.js core modules (fs and path). Errors, warnings, and info logs are printed to a local file with information about the triggering request.
 
 ## Health Check
+The project has a health check endpoint that can be reached at `/api/v1/health` that allows access to the status of the API.
 
-## Unfinished Requirements
+```
+{
+    "status": "UP",
+    "database": "CONNECTED",
+    "timestamp": "2026-10-16T02:37:37.560Z"
+}
+```
