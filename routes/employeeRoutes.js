@@ -3,7 +3,7 @@
 // TODO:
 
 const express = require('express');
-const {check, validationResult} = require('express-validator'); // https://express-validator.github.io/docs/
+const {check, query, validationResult} = require('express-validator'); // https://express-validator.github.io/docs/
 const Employee = require('../models/EmployeeModel');
 const {authenticate} = require('../middleware/authenticate');
 const logger = require('../config/logger');
@@ -18,6 +18,12 @@ const validateEmployee = [
   check('position', 'Position required').notEmpty().trim(),
   check('salary', 'Salary must be positive number').isFloat({min: 0}),
   check('department', 'Department required').notEmpty().trim()
+];
+
+const validateSearch = [
+  query('department').optional().trim().isLength({max: 100}),
+  query('position').optional().trim().isLength({max: 100}),
+  query('q').optional().trim().isLength({max: 100})
 ];
 
 // GET /api/v1/emp/employees
@@ -61,6 +67,48 @@ router.post('/employees', authenticate, validateEmployee, async (req, res, next)
     next(error);
   }
 });
+
+// GET /api/v1/emp/employees/search
+router.get('/employees/search', authenticate, validateSearch, async (req, res, next) => {
+  const errors = validationResult(req);
+  if(!errors.isEmpty()) {
+    logger.warn(`Validation fail for employee search by user ${req.user.id}`);
+    return res.status(400).json({errors: errors.array()});
+  }
+
+  try {
+    const {department, position, q} = req.query;
+    const filter = {user: req.user.id};
+    const escapeRegex = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+    if(department) {
+      filter.department = {$regex: escapeRegex(department), $options: 'i'};
+    }
+
+    if(position) {
+      filter.position = {$regex: escapeRegex(position), $options: 'i'};
+    }
+
+    if(q) {
+      const safeQ = escapeRegex(q);
+      filter.$or = [
+        {first_name: {$regex: safeQ, $options: 'i'}},
+        {last_name: {$regex: safeQ, $options: 'i'}},
+        {email: {$regex: safeQ, $options: 'i'}},
+        {department: {$regex: safeQ, $options: 'i'}},
+        {position: {$regex: safeQ, $options: 'i'}}
+      ];
+    }
+
+    const employees = await Employee.find(filter);
+
+    logger.info(`User ${req.user.id} searched employees, (${employees.length} found)`);
+    res.status(200).json(employees);
+  } catch(error) {
+    next(error);
+  }
+});
+
 
 // GET /api/v1/emp/employees/:eid
 router.get('/employees/:eid', authenticate, async (req, res, next) => {
