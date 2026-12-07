@@ -103,12 +103,13 @@ router.get('/employees/search', authenticate, validateSearch, async (req, res, n
     const escapeRegex = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
     if(department) {
-      filter.department = {$regex: escapeRegex(department), $options: 'i'};
+      filter.department = {$regex: `\\b${escapeRegex(department)}\\b`, $options: 'i'};
     }
 
     if(position) {
-      filter.position = {$regex: escapeRegex(position), $options: 'i'};
+      filter.position = {$regex: `\\b${escapeRegex(position)}\\b`, $options: 'i'};
     }
+
 
     if(q) {
       const safeQ = escapeRegex(q);
