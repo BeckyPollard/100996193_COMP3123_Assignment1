@@ -5,6 +5,7 @@ const {limiter} = require('./middleware/limiter');
 const logger = require('./config/logger');
 const connectDB = require('./config/db');
 const errorHandler = require('./middleware/errorHandler');
+const path = require('path');
 
 const healthRoutes = require('./routes/healthRoutes');
 const userRoutes = require('./routes/userRoutes');
@@ -19,6 +20,7 @@ app.use((req, res, next) => {
   logger.info(`API Request: ${req.method} ${req.originalUrl} from IP ${req.ip}`);
   next();
 });
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 connectDB();
 

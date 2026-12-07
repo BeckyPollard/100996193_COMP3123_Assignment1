@@ -1,14 +1,27 @@
 // https://priteshs-organization.gitbook.io/assignment-1#employee-apis
-
-// TODO:
+// https://priteshs-organization.gitbook.io/comp-3123-assignment-ii-frontend-12/assignment/part-i-backend-assignment-1-updated
 
 const express = require('express');
 const {check, query, validationResult} = require('express-validator'); // https://express-validator.github.io/docs/
 const Employee = require('../models/EmployeeModel');
 const {authenticate} = require('../middleware/authenticate');
 const logger = require('../config/logger');
+const fs = require('fs');
+const path = require('path');
+const {handleProfileUpload} = require('../middleware/upload');
 
 const router = express.Router(); //https://expressjs.com/en/5x/api/router/
+
+const deleteImageFile = (imagePath) => {
+  if(!imagePath) return;
+  const filename = path.basename(imagePath);
+  const fullPath = path.join(__dirname, '..', 'uploads', filename);
+  fs.unlink(fullPath, (err) => {
+    if(err && err.code !== 'ENOENT') {
+      logger.warn(`Failed to delete file ${filename}: ${err.message}`);
+    }
+  });
+};
 
 const validateEmployee = [
   // https://express-validator.github.io/docs/api/check/
@@ -38,10 +51,11 @@ router.get('/employees', authenticate, async (req, res, next) => {
 });
 
 // POST /api/v1/emp/employees
-router.post('/employees', authenticate, validateEmployee, async (req, res, next) => {
+router.post('/employees', authenticate, handleProfileUpload, validateEmployee, async (req, res, next) => {
   const errors = validationResult(req);
   if(!errors.isEmpty()) {
-    logger.warn(`Validation fail for employee create.}`);
+    if(req.file) deleteImageFile(req.file.filename);
+    logger.warn('Validation fail for employee create.');
     return res.status(400).json({errors: errors.array()});
   }
 
@@ -51,19 +65,26 @@ router.post('/employees', authenticate, validateEmployee, async (req, res, next)
     const employeeExists = await Employee.findOne({email: email.toLowerCase().trim(), user: req.user.id});
 
     if(employeeExists) {
+      if(req.file) deleteImageFile(req.file.filename);
       logger.warn(`Creation failed because employee already exists for ${email}`);
       return res.status(409).json({
         status: false,
-        message: 'User already exists with that email'
+        message: 'Employee already exists with that email'
       });
     }
 
-    const employee = new Employee({...req.body, user: req.user.id});
+    const employeeData = {...req.body, user: req.user.id};
+    if(req.file) {
+      employeeData.profile_picture = `/uploads/${req.file.filename}`;
+    }
+
+    const employee = new Employee(employeeData);
     await employee.save();
 
     logger.info(`Employee ${employee._id} created by user ${req.user.id}`);
     res.status(201).json({message: 'Employee created.', employee_id: employee._id});
   } catch(error) {
+    if(req.file) deleteImageFile(req.file.filename); // <-- Add cleanup here
     next(error);
   }
 });
@@ -133,28 +154,46 @@ router.get('/employees/:eid', authenticate, async (req, res, next) => {
 });
 
 // PUT /api/v1/emp/employees/:eid
-router.put('/employees/:eid', authenticate, validateEmployee, async (req, res, next) => {
+router.put('/employees/:eid', authenticate, handleProfileUpload, validateEmployee, async (req, res, next) => {
   const errors = validationResult(req);
-  if(!errors.isEmpty()) return res.status(400).json({errors: errors.array()});
+  if(!errors.isEmpty()) {
+    if(req.file) deleteImageFile(req.file.filename);
+    return res.status(400).json({errors: errors.array()});
+  }
 
   try {
     const employeeCheck = await Employee.findById(req.params.eid);
-    if(!employeeCheck) return res.status(404).json({error: 'Employee record not found.'});
+    if(!employeeCheck) {
+      if(req.file) deleteImageFile(req.file.filename);
+      return res.status(404).json({error: 'Employee record not found.'});
+    }
 
     if(employeeCheck.user.toString() !== req.user.id) {
+      if(req.file) deleteImageFile(req.file.filename);
       logger.warn(`User ${req.user.id} denied to edit employee ${req.params.eid}`);
       return res.status(403).json({error: "Access denied because you don't own this employee data."});
     }
 
+    const updateData = {...req.body};
+    delete updateData.user;
+
+    if(req.file) {
+      if(employeeCheck.profile_picture) { // remove the old img if replacing
+        deleteImageFile(employeeCheck.profile_picture);
+      }
+      updateData.profile_picture = `/uploads/${req.file.filename}`;
+    }
+
     const employee = await Employee.findByIdAndUpdate(
       req.params.eid,
-      req.body,
+      updateData,
       {new: true, runValidators: true}
     );
 
     logger.info(`Employee ${employee._id} updated by user ${req.user.id}`);
     res.status(200).json({message: 'Employee details updated.', employee});
   } catch(error) {
+    if(req.file) deleteImageFile(req.file.filename);
     next(error);
   }
 });
@@ -176,6 +215,10 @@ router.delete('/employees', authenticate, async (req, res, next) => {
     if(employeeCheck.user.toString() !== req.user.id) {
       logger.warn(`User ${req.user.id} denied to delete employee ${employeeId}`);
       return res.status(403).json({error: "Access denied because you don't own this employee data."});
+    }
+
+    if(employeeCheck.profile_picture) {
+      deleteImageFile(employeeCheck.profile_picture);
     }
 
     await Employee.findByIdAndDelete(employeeId);

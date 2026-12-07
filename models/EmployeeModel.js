@@ -20,6 +20,10 @@ const EmployeeSchema = new mongoose.Schema({
     match: [/^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'Please enter valid email address']
     // https://stackoverflow.com/questions/50330109/simple-regex-pattern-for-email
   },
+  profile_picture: {
+    type: String,
+    default: null
+  },
   position: {
     type: String,
     required: [true, 'Position required'],
