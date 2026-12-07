@@ -3,6 +3,13 @@
 
 **Student ID:** 100996193
 
+## Project Live Deployments and Repositories
+* **Frontend (Netlify):** https://beckypollard-comp3123-assignment2.netlify.app
+* **Frontend (GitHub Repo):** https://github.com/BeckyPollard/100996193_COMP3123_Assignment2
+* **Backend API (Render):** https://one00996193-comp3123-assignment1.onrender.com/
+* **API Health Check:** https://one00996193-comp3123-assignment1.onrender.com/health
+* **Backend (GitHub Repo):** https://github.com/BeckyPollard/100996193_COMP3123_Assignment1
+
 ## Project
 This application was created for learning purposes.
 
