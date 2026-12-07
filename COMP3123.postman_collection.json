@@ -1,0 +1,1100 @@
+{
+  "info": {
+    "_postman_id": "299fa395-03f8-48cb-9458-a218ddffe806",
+    "name": "COMP3123",
+    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60757906",
+    "_collection_link": "https://go.postman.co/collection/60757906-299fa395-03f8-48cb-9458-a218ddffe806?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://one00996193-comp3123-assignment1.onrender.com/health",
+          "protocol": "https",
+          "host": [
+            "one00996193-comp3123-assignment1",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "health"
+          ]
+        },
+        "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+      },
+      "response": []
+    },
+    {
+      "name": "Sign Up Success",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"postman\",\n  \"email\": \"postman@example.com\",\n  \"password\": \"password\"\n}\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://one00996193-comp3123-assignment1.onrender.com/api/v1/user/signup",
+          "protocol": "https",
+          "host": [
+            "one00996193-comp3123-assignment1",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "user",
+            "signup"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Sign Up Success Fail",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"postman\",\n  \"email\": \"postman@example.com\",\n  \"password\": \"password\"\n}\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://one00996193-comp3123-assignment1.onrender.com/api/v1/user/signup",
+          "protocol": "https",
+          "host": [
+            "one00996193-comp3123-assignment1",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "user",
+            "signup"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Sign Up Success Fail Duplicate",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"postman\",\n  \"email\": \"postman@example.com\",\n  \"password\": \"password\"\n}\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://one00996193-comp3123-assignment1.onrender.com/api/v1/user/signup",
+          "protocol": "https",
+          "host": [
+            "one00996193-comp3123-assignment1",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "user",
+            "signup"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Log In Success",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"postman\",\n  \"email\": \"postman@example.com\",\n  \"password\": \"password\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://one00996193-comp3123-assignment1.onrender.com/api/v1/user/login/",
+          "protocol": "https",
+          "host": [
+            "one00996193-comp3123-assignment1",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "user",
+            "login",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Log In Fail",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"postman\",\n  \"password\": \"pass\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://one00996193-comp3123-assignment1.onrender.com/api/v1/user/login/",
+          "protocol": "https",
+          "host": [
+            "one00996193-comp3123-assignment1",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "user",
+            "login",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Employee Fail Token",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_01ms}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "first_name",
+              "value": "Pickle",
+              "type": "text"
+            },
+            {
+              "key": "last_name",
+              "value": "Sandwich",
+              "type": "text"
+            },
+            {
+              "key": "email",
+              "value": "pic@kle.com",
+              "type": "text"
+            },
+            {
+              "key": "position",
+              "value": "Chef",
+              "type": "text"
+            },
+            {
+              "key": "salary",
+              "value": "80000",
+              "type": "text"
+            },
+            {
+              "key": "date_of_joining",
+              "value": "2026-12-07",
+              "type": "text"
+            },
+            {
+              "key": "department",
+              "value": "Food",
+              "type": "text"
+            },
+            {
+              "key": "profile_picture",
+              "type": "file",
+              "src": [
+                "postman-cloud:///1f1f20a7-9d01-41f0-92f5-c96bdb7636cb"
+              ]
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://one00996193-comp3123-assignment1.onrender.com/api/v1/emp/employees",
+          "protocol": "https",
+          "host": [
+            "one00996193-comp3123-assignment1",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "emp",
+            "employees"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Employee Success",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_01ms}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "first_name",
+              "value": "Pickle",
+              "type": "text"
+            },
+            {
+              "key": "last_name",
+              "value": "Sandwich",
+              "type": "text"
+            },
+            {
+              "key": "email",
+              "value": "pic@kle.com",
+              "type": "text"
+            },
+            {
+              "key": "position",
+              "value": "Chef",
+              "type": "text"
+            },
+            {
+              "key": "salary",
+              "value": "80000",
+              "type": "text"
+            },
+            {
+              "key": "date_of_joining",
+              "value": "2026-12-07",
+              "type": "text"
+            },
+            {
+              "key": "department",
+              "value": "Food",
+              "type": "text"
+            },
+            {
+              "key": "profile_picture",
+              "type": "file",
+              "src": [
+                "postman-cloud:///1f1f20a7-9d01-41f0-92f5-c96bdb7636cb"
+              ]
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://one00996193-comp3123-assignment1.onrender.com/api/v1/emp/employees",
+          "protocol": "https",
+          "host": [
+            "one00996193-comp3123-assignment1",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "emp",
+            "employees"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Employee Fail",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_01ms}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "first_name",
+              "value": "Pickle",
+              "type": "text"
+            },
+            {
+              "key": "last_name",
+              "value": "Sandwich",
+              "type": "text"
+            },
+            {
+              "key": "email",
+              "value": "pic@kle.com",
+              "type": "text"
+            },
+            {
+              "key": "position",
+              "value": "Chef",
+              "type": "text"
+            },
+            {
+              "key": "salary",
+              "value": "80000",
+              "type": "text"
+            },
+            {
+              "key": "date_of_joining",
+              "value": "2026-12-07",
+              "type": "text"
+            },
+            {
+              "key": "department",
+              "value": "Food",
+              "type": "text"
+            },
+            {
+              "key": "profile_picture",
+              "type": "file",
+              "src": [
+                "postman-cloud:///1f1f20a7-9d01-41f0-92f5-c96bdb7636cb"
+              ]
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://one00996193-comp3123-assignment1.onrender.com/api/v1/emp/employees",
+          "protocol": "https",
+          "host": [
+            "one00996193-comp3123-assignment1",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "emp",
+            "employees"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Employee Success With Token",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_01ms}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "first_name",
+              "value": "Pickle",
+              "type": "text"
+            },
+            {
+              "key": "last_name",
+              "value": "Sandwich",
+              "type": "text"
+            },
+            {
+              "key": "email",
+              "value": "pic@kle.com",
+              "type": "text"
+            },
+            {
+              "key": "position",
+              "value": "Chef",
+              "type": "text"
+            },
+            {
+              "key": "salary",
+              "value": "80000",
+              "type": "text"
+            },
+            {
+              "key": "date_of_joining",
+              "value": "2026-12-07",
+              "type": "text"
+            },
+            {
+              "key": "department",
+              "value": "Food",
+              "type": "text"
+            },
+            {
+              "key": "profile_picture",
+              "type": "file",
+              "src": [
+                "postman-cloud:///1f1f20a7-9d01-41f0-92f5-c96bdb7636cb"
+              ]
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://one00996193-comp3123-assignment1.onrender.com/api/v1/emp/employees",
+          "protocol": "https",
+          "host": [
+            "one00996193-comp3123-assignment1",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "emp",
+            "employees"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Employee Search Success",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_01ms}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "first_name",
+              "value": "Pickle",
+              "type": "text"
+            },
+            {
+              "key": "last_name",
+              "value": "Sandwich",
+              "type": "text"
+            },
+            {
+              "key": "email",
+              "value": "pic@kle.com",
+              "type": "text"
+            },
+            {
+              "key": "position",
+              "value": "Chef",
+              "type": "text"
+            },
+            {
+              "key": "salary",
+              "value": "80000",
+              "type": "text"
+            },
+            {
+              "key": "date_of_joining",
+              "value": "2026-12-07",
+              "type": "text"
+            },
+            {
+              "key": "department",
+              "value": "Food",
+              "type": "text"
+            },
+            {
+              "key": "profile_picture",
+              "type": "file",
+              "src": [
+                "postman-cloud:///1f1f20a7-9d01-41f0-92f5-c96bdb7636cb"
+              ]
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://one00996193-comp3123-assignment1.onrender.com/api/v1/emp/employees/search?department=food",
+          "protocol": "https",
+          "host": [
+            "one00996193-comp3123-assignment1",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "emp",
+            "employees",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "department",
+              "value": "food"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Employee Search Success Empty",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_01ms}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "first_name",
+              "value": "Pickle",
+              "type": "text"
+            },
+            {
+              "key": "last_name",
+              "value": "Sandwich",
+              "type": "text"
+            },
+            {
+              "key": "email",
+              "value": "pic@kle.com",
+              "type": "text"
+            },
+            {
+              "key": "position",
+              "value": "Chef",
+              "type": "text"
+            },
+            {
+              "key": "salary",
+              "value": "80000",
+              "type": "text"
+            },
+            {
+              "key": "date_of_joining",
+              "value": "2026-12-07",
+              "type": "text"
+            },
+            {
+              "key": "department",
+              "value": "Food",
+              "type": "text"
+            },
+            {
+              "key": "profile_picture",
+              "type": "file",
+              "src": [
+                "postman-cloud:///1f1f20a7-9d01-41f0-92f5-c96bdb7636cb"
+              ]
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://one00996193-comp3123-assignment1.onrender.com/api/v1/emp/employees/search?department=food",
+          "protocol": "https",
+          "host": [
+            "one00996193-comp3123-assignment1",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "emp",
+            "employees",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "department",
+              "value": "food"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Employee By Id",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_01ms}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "first_name",
+              "value": "Pickle",
+              "type": "text"
+            },
+            {
+              "key": "last_name",
+              "value": "Sandwich",
+              "type": "text"
+            },
+            {
+              "key": "email",
+              "value": "pic@kle.com",
+              "type": "text"
+            },
+            {
+              "key": "position",
+              "value": "Chef",
+              "type": "text"
+            },
+            {
+              "key": "salary",
+              "value": "80000",
+              "type": "text"
+            },
+            {
+              "key": "date_of_joining",
+              "value": "2026-12-07",
+              "type": "text"
+            },
+            {
+              "key": "department",
+              "value": "Food",
+              "type": "text"
+            },
+            {
+              "key": "profile_picture",
+              "type": "file",
+              "src": [
+                "postman-cloud:///1f1f20a7-9d01-41f0-92f5-c96bdb7636cb"
+              ]
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://one00996193-comp3123-assignment1.onrender.com/api/v1/emp/employees/6b165754486187697680a6b6",
+          "protocol": "https",
+          "host": [
+            "one00996193-comp3123-assignment1",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "emp",
+            "employees",
+            "6b165754486187697680a6b6"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Employee By Id Update Success",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_01ms}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "first_name",
+              "value": "Delicious",
+              "type": "text"
+            },
+            {
+              "key": "last_name",
+              "value": "Sandwich",
+              "type": "text"
+            },
+            {
+              "key": "email",
+              "value": "pic@kle.com",
+              "type": "text"
+            },
+            {
+              "key": "position",
+              "value": "Chef",
+              "type": "text"
+            },
+            {
+              "key": "salary",
+              "value": "80000",
+              "type": "text"
+            },
+            {
+              "key": "date_of_joining",
+              "value": "2026-12-07",
+              "type": "text"
+            },
+            {
+              "key": "department",
+              "value": "Food",
+              "type": "text"
+            },
+            {
+              "key": "profile_picture",
+              "type": "file",
+              "src": [
+                "postman-cloud:///1f1f20a7-9d01-41f0-92f5-c96bdb7636cb"
+              ]
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://one00996193-comp3123-assignment1.onrender.com/api/v1/emp/employees/6b165754486187697680a6b6",
+          "protocol": "https",
+          "host": [
+            "one00996193-comp3123-assignment1",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "emp",
+            "employees",
+            "6b165754486187697680a6b6"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Employee By Id Fail",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_01ms}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "first_name",
+              "value": "Pickle",
+              "type": "text"
+            },
+            {
+              "key": "last_name",
+              "value": "Sandwich",
+              "type": "text"
+            },
+            {
+              "key": "email",
+              "value": "pic@kle.com",
+              "type": "text"
+            },
+            {
+              "key": "position",
+              "value": "Chef",
+              "type": "text"
+            },
+            {
+              "key": "salary",
+              "value": "80000",
+              "type": "text"
+            },
+            {
+              "key": "date_of_joining",
+              "value": "2026-12-07",
+              "type": "text"
+            },
+            {
+              "key": "department",
+              "value": "Food",
+              "type": "text"
+            },
+            {
+              "key": "profile_picture",
+              "type": "file",
+              "src": [
+                "postman-cloud:///1f1f20a7-9d01-41f0-92f5-c96bdb7636cb"
+              ]
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://one00996193-comp3123-assignment1.onrender.com/api/v1/emp/employees/6b165754486187697680a6b6",
+          "protocol": "https",
+          "host": [
+            "one00996193-comp3123-assignment1",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "emp",
+            "employees",
+            "6b165754486187697680a6b6"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Employee By Id Fail Token",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "first_name",
+              "value": "Pickle",
+              "type": "text"
+            },
+            {
+              "key": "last_name",
+              "value": "Sandwich",
+              "type": "text"
+            },
+            {
+              "key": "email",
+              "value": "pic@kle.com",
+              "type": "text"
+            },
+            {
+              "key": "position",
+              "value": "Chef",
+              "type": "text"
+            },
+            {
+              "key": "salary",
+              "value": "80000",
+              "type": "text"
+            },
+            {
+              "key": "date_of_joining",
+              "value": "2026-12-07",
+              "type": "text"
+            },
+            {
+              "key": "department",
+              "value": "Food",
+              "type": "text"
+            },
+            {
+              "key": "profile_picture",
+              "type": "file",
+              "src": [
+                "postman-cloud:///1f1f20a7-9d01-41f0-92f5-c96bdb7636cb"
+              ]
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://one00996193-comp3123-assignment1.onrender.com/api/v1/emp/employees/6b165754486187697680a6b6",
+          "protocol": "https",
+          "host": [
+            "one00996193-comp3123-assignment1",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "emp",
+            "employees",
+            "6b165754486187697680a6b6"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Employee By Id Delete Success",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_01ms}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://one00996193-comp3123-assignment1.onrender.com/api/v1/emp/employees?eid=6b165754486187697680a6b6",
+          "protocol": "https",
+          "host": [
+            "one00996193-comp3123-assignment1",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "emp",
+            "employees"
+          ],
+          "query": [
+            {
+              "key": "eid",
+              "value": "6b165754486187697680a6b6"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Employee By Id Delete Fail",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_01ms}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://one00996193-comp3123-assignment1.onrender.com/api/v1/emp/employees?eid=6b165754486187697680a6b6",
+          "protocol": "https",
+          "host": [
+            "one00996193-comp3123-assignment1",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "emp",
+            "employees"
+          ],
+          "query": [
+            {
+              "key": "eid",
+              "value": "6b165754486187697680a6b6"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "json_web_token_01ms",
+      "secret": true
+    }
+  ]
+}
