@@ -77,7 +77,7 @@ router.post('/login', limiter, async (req, res, next) => {
       logger.warn(`Invalid login creds: ${loginCredential}`);
       return res.status(400).json({
         status: false,
-        message: 'Invalid Username and password'
+        message: 'Invalid username and/or password'
       });
     }
 
